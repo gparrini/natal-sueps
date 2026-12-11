@@ -4,42 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boas Festas! Um presentinho do Giuseppe</title>
-<meta name="description" content="Um presentinho de fim de ano do Giuseppe: uma vila de Natal pra brincar, um joguinho e um desejo pra 2027.">
+<meta name="description" content="Achou um docinho na sacolinha? Ele veio com um recado de fim de ano do Giuseppe, uma vila de Natal pra brincar e um joguinho bobo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://natal-sueps.vercel.app/">
 <meta property="og:title" content="Boas Festas! Um presentinho do Giuseppe">
-<meta property="og:description" content="Uma vila de Natal pra brincar, um joguinho e um desejo pra 2027.">
-<meta name="theme-color" content="#4fc3f7">
+<meta property="og:description" content="Achou um docinho na sacolinha? Ele veio com um recado pra você 💌">
+<meta property="og:image" content="https://natal-sueps.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vila de Natal com a frase Feliz Natal!">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#29b6f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--sky1:#29b6f6;--sky2:#b3e5fc;--snow:#fff;--ice:#e3f4fd;--red:#e53935;--red2:#b71c1c;--green:#2e9b4f;--green2:#1b6b36;--gold:#ffca28;--ink:#173042;--soft:#4b6475}
+:root{--sky1:#29b6f6;--sky2:#b3e5fc;--ice:#e3f4fd;--paper:#fff6f0;--red:#e53935;--red2:#b71c1c;--green:#2e9b4f;--green2:#1b6b36;--gold:#ffca28;--ink:#173042;--soft:#4b6475}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ice);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2{margin:0;line-height:1.05;text-wrap:balance}
 button{font-family:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js [data-reveal].in{opacity:1;transform:none}
+.kick{margin:0 0 6px;font-weight:900;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.bar{position:fixed;z-index:50;top:0;left:0;width:100%;height:5px;background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#fff 8px 16px);box-shadow:0 1px 3px #0003;clip-path:inset(0 100% 0 0);pointer-events:none}
+.spark{position:absolute;z-index:8;width:10px;height:10px;border-radius:3px;pointer-events:none;animation:spark 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes spark{from{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4) rotate(220deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- HERO / VILA ---------- */
 .hero{position:relative;min-height:max(100svh,600px);overflow:hidden;background:linear-gradient(180deg,var(--sky1) 0%,#6fd0f8 45%,var(--sky2) 100%);isolation:isolate}
-.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:72%;display:block}
+.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:72%;display:block;will-change:transform}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.top{position:relative;z-index:4;text-align:center;padding:clamp(70px,10vh,110px) 16px 0;color:#fff;pointer-events:none}
+.top{position:relative;z-index:4;text-align:center;padding:clamp(70px,10vh,110px) 16px 0;color:#fff;pointer-events:none;will-change:transform,opacity}
 .top h1{font:400 clamp(46px,9vw,96px)/1 Lobster,cursive;text-shadow:0 4px 0 #0a7fbf55,0 10px 30px #0004}
-.top p{margin:12px auto 0;max-width:34ch;font-size:clamp(17px,2.4vw,22px);font-weight:700;text-shadow:0 2px 8px #0005}
-.play{pointer-events:auto;margin-top:22px;width:clamp(120px,16vw,150px);aspect-ratio:1;border-radius:50%;border:6px solid #fff;background:radial-gradient(circle at 35% 30%,#ff5a7a,#e0123f 70%);color:#fff;font:400 clamp(28px,4vw,34px) Lobster,cursive;box-shadow:0 10px 0 #a50d2f,0 18px 30px #0005;animation:pulse 2.2s ease-in-out infinite}
-.play:active{transform:translateY(6px);box-shadow:0 4px 0 #a50d2f,0 8px 16px #0004}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.invite{margin:12px auto 0;font-size:15px;font-weight:700;max-width:30ch;text-shadow:0 2px 6px #0006}
+.top p{margin:12px auto 0;max-width:32ch;font-size:clamp(17px,2.4vw,22px);font-weight:800;text-shadow:0 2px 8px #0006,0 0 2px #0005}
+.cue{pointer-events:auto;margin:26px auto 0;display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 26px 0 20px;border-radius:99px;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#ff5a7a,#e0123f 70%);color:#fff;font:400 clamp(24px,3.4vw,30px) Lobster,cursive;box-shadow:0 8px 0 #a50d2f,0 16px 28px #0004;animation:pulse 2.4s ease-in-out infinite}
+.cue:active{transform:translateY(5px);box-shadow:0 3px 0 #a50d2f,0 8px 16px #0004;animation:none}
+.cue svg{flex:none;animation:wiggle 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.05}}
+@keyframes wiggle{0%,60%,100%{rotate:0deg}70%{rotate:-14deg}80%{rotate:10deg}90%{rotate:-6deg}}
+.down{display:block;margin:16px auto 0;font-size:14px;font-weight:800;text-shadow:0 2px 6px #0007,0 0 2px #0006}
+.down::after{content:"";display:block;width:13px;height:13px;margin:4px auto 0;border:solid #fff;border-width:0 3px 3px 0;rotate:45deg;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 7px}}
 .count{position:absolute;z-index:5;top:14px;right:14px;display:flex;gap:2px;background:var(--red);border-radius:10px;padding:6px 6px 4px;box-shadow:0 4px 0 var(--red2);color:#fff;text-align:center}
+.count[hidden]{display:none}
 .count div{min-width:46px;padding:0 4px;border-right:1px solid #ffffff44}
 .count div:last-child{border:0}
 .count b{display:block;font:400 26px/1 Lobster,cursive}
 .count small{font-size:10px;font-weight:900;letter-spacing:.04em}
 .count .lbl{position:absolute;top:100%;right:0;margin-top:8px;font-size:12px;font-weight:900;background:#fff;color:var(--red);padding:2px 8px;border-radius:99px;white-space:nowrap;border:0;min-width:0}
 .sound{position:absolute;z-index:5;top:14px;left:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--red);box-shadow:0 4px 0 var(--red2);color:#fff;display:grid;place-items:center}
-.hint{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);background:#ffffffe6;color:var(--ink);font-size:14px;font-weight:700;padding:8px 16px;border-radius:99px;box-shadow:0 4px 14px #0002;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.hint{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);background:#ffffffe6;color:var(--ink);font-size:14px;font-weight:800;padding:8px 16px;border-radius:99px;box-shadow:0 4px 14px #0002;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
 .bubble{position:absolute;z-index:6;pointer-events:none;background:#fff;color:var(--red);font:400 22px Lobster,cursive;padding:6px 14px;border-radius:16px;box-shadow:0 6px 16px #0003;transform:translate(-50%,-100%);animation:pop 1.4s ease-out forwards}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}15%{opacity:1;transform:translate(-50%,-100%) scale(1.05)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%)}}
 .tap{cursor:pointer}
@@ -62,25 +84,112 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @keyframes smoke{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(14px,-50px) scale(1.4)}}
 .wind{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:600px){.top{padding-top:104px}.count div{min-width:38px}.count b{font-size:21px}.scene{height:62%}.hint{font-size:13px}}
+@media(max-width:600px){.top{padding-top:100px}.count div{min-width:38px}.count b{font-size:21px}.hint{font-size:13px}}
+/* retrato (celular): a vila inteira cabe na largura */
+@media(max-aspect-ratio:1/1){.scene{height:auto;aspect-ratio:660/520}.hero{display:flex;flex-direction:column}.top{margin:auto 0;padding:110px 16px calc(78.8vw + 24px)}}
+
+/* ---------- ENVELOPE (anima com o scroll) ---------- */
+.env-wrap{position:relative;height:260vh;height:260svh;background:linear-gradient(#cfdbe4,transparent 140px),radial-gradient(#f5d6cc 1.5px,transparent 1.7px) 0 0/26px 26px,var(--paper)}
+.env-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,44px);overflow:hidden;padding:0 16px}
+.env-kicker{margin:0;font:400 clamp(32px,6.5vw,50px)/1.1 Lobster,cursive;color:var(--red);text-align:center;will-change:transform,opacity}
+.env{display:block;position:relative;width:min(84vw,400px);aspect-ratio:3/2;perspective:900px;border:0;padding:0;background:none;border-radius:14px;will-change:transform}
+.env>span{display:block;position:absolute}
+.env-back{inset:0;border-radius:14px;background:#b71c1c;box-shadow:0 24px 40px -18px #7a0f0f88;z-index:0}
+.env-card{left:6%;right:6%;top:6%;height:88%;border-radius:10px;background:#fffdf7;box-shadow:0 2px 12px #0002;z-index:1;text-align:center;padding-top:9%;will-change:transform}
+.env-card b{display:block;font:400 clamp(30px,7.5vw,42px)/1 Lobster,cursive;color:var(--red)}
+.env-card small{display:block;margin-top:8px;font-weight:800;color:var(--soft);font-size:clamp(12px,3.2vw,15px)}
+.env-front{inset:0;border-radius:14px;background:linear-gradient(160deg,#ef5350,#e53935);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.env-flap{left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#d32f2f,#c62828);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:3;border-radius:14px 14px 0 0}
+.env-flap.open{z-index:0;background:#8e1515}
+.env-seal{left:50%;top:62%;width:clamp(48px,12vw,62px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe082,#ffb300);box-shadow:0 3px 0 #c68400,0 6px 12px #0003;display:grid!important;place-items:center;z-index:4;transform:translate(-50%,-50%)}
+.env-hint{margin:0;font-weight:800;color:var(--soft);font-size:15px;opacity:0}
+.env-hint::after{content:"";display:block;width:12px;height:12px;margin:6px auto 0;border:solid var(--soft);border-width:0 3px 3px 0;rotate:45deg;animation:bob 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.env-wrap{height:auto}.env-stage{position:static;height:auto;padding:110px 16px 40px}}
+
+/* ---------- CARTA ---------- */
+.msg{padding:0 max(5vw,16px) clamp(70px,12vw,120px);background:radial-gradient(#f5d6cc 1.5px,transparent 1.7px) 0 0/26px 26px,var(--paper)}
+.letter{max-width:680px;margin:0 auto;background:#fffdf7;border-radius:24px;padding:clamp(26px,5vw,48px);box-shadow:0 20px 50px -20px #17304240;position:relative;border:3px dashed #ffcdd2}
+.letter h2{font:400 clamp(34px,5vw,48px) Lobster,cursive;color:var(--red);margin-bottom:16px}
+.letter p{margin:0 0 16px;font-size:18px}
+.letter mark{color:inherit;background:linear-gradient(transparent 55%,#ffd54f99 55%) no-repeat 0 0/0% 100%;transition:background-size 1.1s ease .5s;padding:0 2px;border-radius:2px}
+.letter .in mark{background-size:100% 100%}
+.sig{font:400 34px Lobster,cursive;color:var(--green2);text-align:right;margin:10px 0 0!important}
+.sig span{display:inline-block;padding:0 8px 0 4px;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.6,.1,.3,1) .4s}
+.sig.in span{clip-path:inset(0 0 0 0)}
+.sig svg{width:30px;height:30px;vertical-align:-4px;overflow:visible}
+.sig svg path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease 1.9s,fill .5s ease 2.8s}
+.sig.in svg path{stroke-dashoffset:0;fill:#e5393533}
+.bow{position:absolute;top:-30px;right:28px;width:70px}
+.js .letter[data-reveal]{transform:translateY(40px) scale(.97)}
+.js .letter[data-reveal].in{transform:none}
+
+/* ---------- JOGO ---------- */
+.game{position:relative;overflow:hidden;padding:clamp(90px,12vw,130px) max(5vw,16px) clamp(90px,12vw,130px);background:linear-gradient(180deg,#0d47a1,#1565c0 60%,#1e88e5);color:#fff;text-align:center}
+.wave{position:absolute;left:0;width:100%;height:56px;display:block}
+.wave.t{top:-1px}.wave.b{bottom:-1px}
+.flyby{position:absolute;top:58px;left:0;width:130px;transform:translateX(-160px);pointer-events:none}
+.game.seen .flyby{animation:flyby 4.5s ease-in-out .3s forwards}
+@keyframes flyby{0%{transform:translate(-160px,20px)}100%{transform:translate(calc(100vw + 40px),-30px)}}
+.game .kick{color:#bbdefb}
+.game h2{font:400 clamp(38px,6vw,56px) Lobster,cursive}
+.game .lead{margin:10px auto 20px;max-width:44ch;font-size:17px;opacity:.95}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 0 18px;padding:0;list-style:none;font-weight:800;font-size:15px}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.board{position:relative;width:min(520px,100%);margin:0 auto;aspect-ratio:3/4;max-height:78svh;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -16px #0008;border:5px solid #fff;touch-action:none;background:#0b3d91}
+.board canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font-weight:900;font-size:18px;text-shadow:0 2px 4px #0007}
+.over{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:#0b2a5ccc;padding:20px}
+.over[hidden],.go[hidden]{display:none}
+.over h3{margin:0;font:400 clamp(34px,7vw,46px) Lobster,cursive}
+.over p{margin:0;font-size:17px;max-width:28ch}
+.go{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(72px,20vw,110px) Lobster,cursive;color:#fff;text-shadow:0 6px 0 #0005;pointer-events:none}
+.go.pop{animation:gopop .6s ease-out}
+@keyframes gopop{0%{transform:scale(1.9);opacity:0}35%{transform:scale(1);opacity:1}}
+.btn{min-height:52px;padding:0 30px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:900;font-size:18px;box-shadow:0 6px 0 var(--red2)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red2)}
+
+/* ---------- DESEJO ---------- */
+.wishes{padding:clamp(30px,6vw,60px) max(5vw,16px) 30px;background:#fff;text-align:center}
+.wishes .kick{color:var(--red)}
+.wishes h2{font:400 clamp(36px,5vw,48px) Lobster,cursive;color:var(--green2)}
+.wishes .lead{color:var(--soft);margin:8px 0 18px}
+.box{position:relative;width:170px;height:170px;margin:0 auto;border:0;background:none;padding:0;display:block;border-radius:20px}
+.box svg{width:100%;height:100%;overflow:visible}
+.box:not(.open) svg{animation:shake 3s ease-in-out infinite}
+@keyframes shake{0%,80%,100%{rotate:0deg}84%{rotate:-6deg}88%{rotate:6deg}92%{rotate:-4deg}96%{rotate:3deg}}
+.lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:85px 70px}
+.box.open .lid{transform:translateY(-38px) rotate(-14deg)}
+.box:not(.open):hover .lid{transform:translateY(-6px)}
+.wish{min-height:3em;margin:18px auto 0;max-width:30ch;font:400 clamp(24px,4vw,32px)/1.2 Lobster,cursive;color:var(--red);text-wrap:balance}
+footer{padding:34px 16px 44px;text-align:center;color:var(--soft);font-size:15px;background:#fff}
+.me{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:20px;padding:10px 18px}
+.me:hover .ava,.me:focus-visible .ava{transform:translateY(-4px) rotate(-3deg)}
+.me:focus-visible{outline:3px solid var(--gold)}
+.ava{width:96px;height:96px;border-radius:50%;background:#ffecb3;border:4px solid var(--red);padding:8px;image-rendering:pixelated;transition:transform .25s}
+.me u{text-decoration-color:var(--red);text-underline-offset:4px}
 </style>
 </head>
 <body>
+<div class="bar" id="bar" aria-hidden="true"></div>
 
 <header class="hero" id="hero">
   <button class="sound" id="snd" type="button" aria-label="Ligar ou desligar o som">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path id="wave" d="M16 7c1.5 1.2 2.5 3 2.5 5s-1 3.8-2.5 5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
   </button>
-  <div class="count" id="count" aria-live="polite">
+  <div class="count" id="count">
     <div><b id="cd">0</b><small>DIAS</small></div><div><b id="ch">0</b><small>H</small></div><div><b id="cm">0</b><small>MIN</small></div><div><b id="cs">0</b><small>S</small></div>
     <span class="lbl" id="clbl">até o Natal</span>
   </div>
 
-  <div class="top">
+  <div class="top" id="top">
     <h1 id="title">Feliz Natal!</h1>
-    <p id="sub">Achou um docinho na sua sacolinha? Então essa vila inteira é sua. Pode mexer à vontade!</p>
-    <button class="play" id="playTop" type="button">Jogar</button>
-    <p class="invite">Vem jogar o Pega-Presente e me conta o seu recorde!</p>
+    <p id="sub">Achou um docinho na sua sacolinha? Ele veio com um recado meu pra você.</p>
+    <button class="cue" id="cue" type="button">
+      <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="3" fill="#fff"/><path d="M2 3l13 10L28 3" stroke="#e0123f" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>
+      Abrir o recado
+    </button>
+    <span class="down">ou role pra baixo</span>
   </div>
 
   <svg class="scene" id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-label="Vila de Natal interativa">
@@ -95,7 +204,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </g>
     <!-- trenó -->
     <g id="sleigh" class="tap" aria-label="Trenó do Papai Noel">
-      <g transform="translate(0,90)">
+      <g id="sleighArt" transform="translate(0,90)">
         <path d="M-6 34 Q60 26 112 20" stroke="#8d6e63" stroke-width="2" fill="none"/>
         <g id="deer"></g>
         <path d="M0 40 h70 q12 0 12 -12 v-14 h-50 q-14 0 -22 10 z" fill="#e53935"/>
@@ -111,7 +220,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
       <rect x="20" y="250" width="60" height="140"/><rect x="90" y="220" width="50" height="170"/><rect x="980" y="230" width="60" height="160"/><rect x="1050" y="260" width="70" height="130"/><rect x="1130" y="210" width="60" height="180"/>
     </g>
     <g stroke="#fff" stroke-width="4" stroke-linecap="round">
-      <line x1="200" y1="300" x2="200" y2="190"/><g class="wind" transform-origin="200 190"><line x1="200" y1="190" x2="200" y2="150"/><line x1="200" y1="190" x2="235" y2="210"/><line x1="200" y1="190" x2="165" y2="210"/></g>
+      <line x1="200" y1="300" x2="200" y2="190"/><g class="wind"><line x1="200" y1="190" x2="200" y2="150"/><line x1="200" y1="190" x2="235" y2="210"/><line x1="200" y1="190" x2="165" y2="210"/></g>
       <line x1="940" y1="300" x2="940" y2="200"/><g class="wind" style="animation-duration:8s"><line x1="940" y1="200" x2="940" y2="162"/><line x1="940" y1="200" x2="973" y2="219"/><line x1="940" y1="200" x2="907" y2="219"/></g>
     </g>
     <path d="M0 330 Q200 270 420 320 T820 300 T1200 310 V520 H0Z" fill="url(#hill)"/>
@@ -146,89 +255,66 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </g>
   </svg>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <div class="hint" id="hint">Toque na árvore, nas janelas, nos presentes, no boneco de neve e no céu</div>
+  <div class="hint" id="hint">A vila é interativa: clique na árvore, nas casas, no boneco de neve e no céu ✨</div>
 </header>
 
-<!-- ---------- MENSAGEM ---------- -->
-<style>
-.msg{padding:clamp(40px,7vw,80px) max(5vw,16px);background:#fff}
-.letter{max-width:680px;margin:0 auto;background:#fffdf7;border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 50px -20px #17304240;position:relative;border:3px dashed #ffcdd2}
-.letter h2{font:400 clamp(34px,5vw,48px) Lobster,cursive;color:var(--red);margin-bottom:14px}
-.letter p{margin:0 0 14px;font-size:18px}
-.sig{font:400 30px Lobster,cursive;color:var(--green2);text-align:right;margin:8px 0 0!important}
-.bow{position:absolute;top:-30px;right:28px;width:70px}
-</style>
-<section class="msg">
-  <article class="letter">
+<!-- ---------- ENVELOPE ---------- -->
+<section class="env-wrap" id="recado" aria-label="Recado">
+  <div class="env-stage">
+    <p class="env-kicker" id="envKick">Tem um recado pra você</p>
+    <button class="env" id="env" type="button" aria-label="Abrir o recado">
+      <span class="env-back"></span>
+      <span class="env-card" id="envCard"><b>Pra você</b><small>com carinho, Giuseppe</small></span>
+      <span class="env-front"></span>
+      <span class="env-flap" id="envFlap"></span>
+      <span class="env-seal" id="envSeal"><svg width="26" height="24" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.6 2 4 6.3 4 9 4 10.6 5.6 12 7.6 13.4 5.6 15 4 17.7 4 22 4 23.7 8.6 22 11.8 19.5 16.4 12 21 12 21z" fill="#c62828"/></svg></span>
+    </button>
+    <p class="env-hint" id="envHint">agora lê com calma</p>
+  </div>
+</section>
+
+<!-- ---------- CARTA ---------- -->
+<section class="msg" id="carta">
+  <article class="letter" data-reveal>
     <svg class="bow" viewBox="0 0 70 50" aria-hidden="true"><path d="M35 25 C10 0 0 20 8 30 C14 38 30 30 35 25Z M35 25 C60 0 70 20 62 30 C56 38 40 30 35 25Z" fill="#e53935"/><path d="M35 25 L22 50 M35 25 L48 50" stroke="#e53935" stroke-width="6"/><circle cx="35" cy="25" r="7" fill="#b71c1c"/></svg>
-    <h2 id="msgTitle">Um docinho e um obrigado</h2>
-    <p>Se você está lendo isso, é porque achou um docinho na sua sacolinha. Ele é pequeno, mas vem com um obrigado enorme.</p>
-    <p>Esse ano foi muito mais leve por causa de vocês: as conversas, as ajudas, as risadas no meio do dia e a paciência com o estagiário aqui. Aprendi muito, e boa parte disso foi com vocês.</p>
-    <p>Que o Natal seja cheio de paz, com gente querida por perto, e que 2027 chegue com muita saúde, conquistas e alegria.</p>
-    <p class="sig">Giuseppe</p>
+    <h2>Um docinho e um obrigado</h2>
+    <p data-reveal>Se você está lendo isso, é porque achou um docinho na sua sacolinha. Ele é pequeno, mas vem com um <mark>obrigado enorme</mark>.</p>
+    <p data-reveal>Esse ano foi <mark>muito mais leve por causa de vocês</mark>: as conversas, as ajudas, as risadas no meio do dia e a paciência com o estagiário aqui. Aprendi muito, e boa parte disso foi com vocês.</p>
+    <p data-reveal>Que o Natal seja cheio de paz, com gente querida por perto, e que 2027 chegue com <mark>muita saúde, conquistas e alegria</mark>.</p>
+    <p class="sig" data-reveal><span>Giuseppe</span> <svg viewBox="0 0 24 22" aria-hidden="true"><path pathLength="1" d="M12 21s-7.5-4.6-10-9.2C.3 8.6 2 4 6.3 4 9 4 10.6 5.6 12 7.6 13.4 5.6 15 4 17.7 4 22 4 23.7 8.6 22 11.8 19.5 16.4 12 21 12 21z" fill="transparent" stroke="#e53935" stroke-width="2" stroke-linejoin="round"/></svg></p>
   </article>
 </section>
 
 <!-- ---------- JOGO ---------- -->
-<style>
-.game{padding:clamp(40px,7vw,80px) max(5vw,16px);background:linear-gradient(180deg,#0d47a1,#1565c0 60%,#1e88e5);color:#fff;text-align:center}
-.game h2{font:400 clamp(36px,6vw,56px) Lobster,cursive}
-.game .lead{margin:10px auto 22px;max-width:46ch;font-size:17px;opacity:.95}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:0 0 18px;padding:0;list-style:none;font-weight:700;font-size:15px}
-.legend li{display:flex;align-items:center;gap:6px}
-.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
-.board{position:relative;width:min(520px,100%);margin:0 auto;aspect-ratio:3/4;max-height:78svh;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -16px #0008;border:5px solid #fff;touch-action:none;background:#0b3d91}
-.board canvas{position:absolute;inset:0;width:100%;height:100%}
-.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;font-weight:900;font-size:17px;text-shadow:0 2px 4px #0007}
-.over{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:#0b2a5ccc;padding:20px}
-.over[hidden]{display:none}
-.over h3{margin:0;font:400 clamp(32px,7vw,44px) Lobster,cursive}
-.over p{margin:0;font-size:17px;max-width:30ch}
-.btn{min-height:52px;padding:0 30px;border-radius:99px;border:0;background:var(--red);color:#fff;font-weight:900;font-size:18px;box-shadow:0 6px 0 var(--red2)}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red2)}
-.best{font-size:15px;opacity:.85;margin-top:14px}
-</style>
 <section class="game" id="jogo">
-  <h2>Pega-Presente</h2>
-  <p class="lead">O Papai Noel deixou cair os presentes do trenó! Arraste a sacolinha (ou use as setas do teclado) e pegue o que puder em 40 segundos.</p>
-  <ul class="legend">
-    <li><i style="background:#e53935"></i>Presente +1</li>
-    <li><i style="background:#ffca28;border-radius:50%"></i>Estrela +3</li>
-    <li><i style="background:#212121;border-radius:50%"></i>Carvão −2</li>
+  <svg class="wave t" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V22Q900 60 600 30T0 34Z" fill="#fff6f0"/></svg>
+  <svg class="flyby" viewBox="-10 70 190 75" aria-hidden="true"><use href="#sleighArt"/></svg>
+  <p class="kick" data-reveal>Agora, uma pausa boba</p>
+  <h2 data-reveal>Pega-Presente</h2>
+  <p class="lead" data-reveal>O Papai Noel deixou cair os presentes do trenó! Arrasta a sacolinha e ajuda ele a recolher. Não vale nada, é só pra brincar um pouquinho.</p>
+  <ul class="legend" data-reveal>
+    <li><i style="background:#e53935"></i>Presente</li>
+    <li><i style="background:#ffca28;border-radius:50%"></i>Estrela (vale mais)</li>
+    <li><i style="background:#212121;border-radius:50%"></i>Carvão (esse não!)</li>
   </ul>
-  <div class="board" id="board">
+  <div class="board" id="board" data-reveal>
     <canvas id="gc"></canvas>
-    <div class="hud"><span id="score">0 pontos</span><span id="time">40s</span></div>
+    <div class="hud"><span id="score">🎁 0</span><span id="time">⏱ 30s</span></div>
+    <div class="go" id="go" hidden></div>
     <div class="over" id="over">
-      <h3 id="ovT">Bora jogar?</h3>
-      <p id="ovP">Pegue presentes e estrelas, fuja do carvão.</p>
+      <h3 id="ovT">Bora?</h3>
+      <p id="ovP">30 segundinhos, só pra descontrair.</p>
       <button class="btn" id="start" type="button">Começar</button>
     </div>
   </div>
-  <p class="best" id="best"></p>
+  <svg class="wave b" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V30Q300 0 600 28T1200 22V56Z" fill="#fff"/></svg>
 </section>
 
 <!-- ---------- DESEJO ---------- -->
-<style>
-.wishes{padding:clamp(40px,7vw,80px) max(5vw,16px) 30px;background:#fff;text-align:center}
-.wishes h2{font:400 clamp(34px,5vw,48px) Lobster,cursive;color:var(--green2)}
-.wishes .lead{color:var(--soft);margin:8px 0 18px}
-.box{width:170px;height:170px;margin:0 auto;border:0;background:none;padding:0;display:block;border-radius:20px}
-.box svg{width:100%;height:100%;overflow:visible}
-.lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:85px 70px}
-.box.open .lid{transform:translateY(-38px) rotate(-14deg)}
-.box:not(.open):hover .lid{transform:translateY(-6px)}
-.wish{min-height:3em;margin:18px auto 0;max-width:30ch;font:400 clamp(24px,4vw,32px)/1.2 Lobster,cursive;color:var(--red);text-wrap:balance}
-footer{padding:34px 16px 44px;text-align:center;color:var(--soft);font-size:15px;background:#fff}
-.me{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:20px;padding:10px 18px}
-.me:hover .ava,.me:focus-visible .ava{transform:translateY(-4px) rotate(-3deg)}
-.me:focus-visible{outline:3px solid var(--gold)}
-.ava{width:96px;height:96px;border-radius:50%;background:#ffecb3;border:4px solid var(--red);padding:8px;image-rendering:pixelated;transition:transform .25s}
-.me u{text-decoration-color:var(--red);text-underline-offset:4px}
-</style>
 <section class="wishes">
-  <h2>Abra o seu presente</h2>
-  <p class="lead">Tem um desejo pra 2027 aqui dentro. Pode abrir quantas vezes quiser.</p>
+  <p class="kick" data-reveal>Antes de ir…</p>
+  <h2 data-reveal>Abre o seu presente</h2>
+  <p class="lead" data-reveal>Tem um desejo pra 2027 aqui dentro. Pode abrir quantas vezes quiser.</p>
   <button class="box" id="box" type="button" aria-label="Abrir presente e sortear um desejo">
     <svg viewBox="0 0 170 170" aria-hidden="true">
       <rect x="25" y="80" width="120" height="85" rx="8" fill="#e53935"/>
@@ -251,8 +337,8 @@ footer{padding:34px 16px 44px;text-align:center;color:var(--soft);font-size:15px
 {
 /* ---------- utilidades ---------- */
 const $=id=>document.getElementById(id);
-const NS='http://www.w3.org/2000/svg';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLS=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff80ab','#ffffff','#b388ff'];
 let soundOn=false, actx=null;
 const beep=(f=660,d=.12,type='triangle',vol=.08)=>{
   if(!soundOn) return;
@@ -264,27 +350,31 @@ const beep=(f=660,d=.12,type='triangle',vol=.08)=>{
 const jingle=()=>{[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((n,i)=>n&&setTimeout(()=>beep(n,.18,'sine',.07),i*150))};
 $('snd').addEventListener('click',()=>{soundOn=!soundOn;$('wave').style.opacity=soundOn?1:.25;if(soundOn)jingle()});
 $('wave').style.opacity=.25;
+// confete em volta de um elemento (posição em % dele)
+const confetti=(host,px,py,n=18)=>{if(reduce)return;
+  for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,d=70+Math.random()*90;
+    s.className='spark';s.style.cssText=`left:${px}%;top:${py}%;background:${COLS[i%(COLS.length-1)]};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d-30).toFixed(0)}px;animation-delay:${(Math.random()*.12).toFixed(2)}s`;
+    host.appendChild(s);setTimeout(()=>s.remove(),1400)}};
 
 /* ---------- modo Natal / Ano Novo + contagem ---------- */
 const now0=new Date(), M=now0.getMonth(), D=now0.getDate();
 const newYear=(M===11&&D>=26)||(M===0&&D<=15);
 if(newYear){
   $('title').textContent='Feliz Ano Novo!';
-  $('sub').textContent='Achou um docinho na sua sacolinha? Então essa vila é sua. Toque no céu pra soltar fogos!';
-  $('msgTitle').textContent='Um docinho e um obrigado';
+  $('sub').textContent='Achou um docinho na sua sacolinha? Ele veio com um recado meu pra você. E toca no céu pra soltar fogos!';
 }
 const pad=n=>String(n).padStart(2,'0');
+let cdTimer=0;
 const tick=()=>{
-  const n=new Date(),y=n.getFullYear();let t,l;
-  if(n.getMonth()===11&&n.getDate()===25){$('clbl').textContent='Hoje é Natal!';t=new Date(y,11,26)}
-  else if(n.getMonth()===11&&n.getDate()>25){t=new Date(y+1,0,1);l='até o Ano Novo'}
-  else if(n.getMonth()===0&&n.getDate()===1){$('clbl').textContent='Feliz '+y+'!';t=new Date(y,0,2)}
-  else{t=new Date(n.getMonth()===11||n<new Date(y,11,25)?y:y+1,11,25);l='até o Natal'}
-  if(l)$('clbl').textContent=l;
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate();
+  if(m===0&&d<=15){$('count').hidden=true;clearInterval(cdTimer);return}
+  let t,l;
+  if(m===11&&d>=25){t=new Date(y+1,0,1);l='até o Ano Novo'}else{t=new Date(y,11,25);l='até o Natal'}
+  $('clbl').textContent=l;
   let s=Math.max(0,Math.floor((t-n)/1000));
   $('cd').textContent=Math.floor(s/86400);s%=86400;$('ch').textContent=pad(Math.floor(s/3600));s%=3600;$('cm').textContent=pad(Math.floor(s/60));$('cs').textContent=pad(s%60);
 };
-tick();setInterval(tick,1000);
+tick();cdTimer=setInterval(tick,1000);
 
 /* ---------- montar a vila ---------- */
 const houses=[
@@ -299,14 +389,13 @@ $('houses').innerHTML=houses.map(([x,w,h,c,r],i)=>{
     const ww=18,wx=x+(w/(cols))*(cx+.5)-ww/2,wy=top+18+ry*40;
     wins+=`<rect class="win tap" x="${wx}" y="${wy}" width="${ww}" height="24" rx="3" fill="#3d5a80"/>`;
   }
-  return `<g><rect x="${x+w*.68}" y="${peak+10}" width="16" height="40" fill="${r}"/>
+  return `<g class="house tap"><rect x="${x+w*.68}" y="${peak+10}" width="16" height="40" fill="${r}"/>
   <circle class="smoke" style="animation-delay:${i*.5}s" cx="${x+w*.68+8}" cy="${peak+4}" r="8" fill="#fff"/>
   <rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${c}"/>
   <polygon points="${x-10},${top+2} ${x+w/2},${peak} ${x+w+10},${top+2}" fill="${r}"/>
   <polyline points="${x-12},${top+4} ${x+w/2},${peak-2} ${x+w+12},${top+4}" stroke="#fff" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
   ${wins}
   <rect x="${x+w/2-12}" y="${G-36}" width="24" height="36" rx="10" fill="${r}"/>
-  <circle cx="${x+w/2}" cy="${top-0+ (h>140?h*.5:h*.3)}" r="0"/>
   </g>`;
 }).join('');
 // guirlanda numa casa
@@ -322,19 +411,24 @@ const lights=[];
 });
 $('lights').innerHTML=lights.join('');
 // presentes sob a árvore
-$('gifts').innerHTML=[[520,'#e53935','#ffca28',34],[556,'#1e88e5','#fff',26],[642,'#8e24aa','#69f0ae',30],[676,'#ffca28','#e53935',24]].map(([x,c,rb,s],i)=>
+$('gifts').innerHTML=[[520,'#e53935','#ffca28',34],[556,'#1e88e5','#fff',26],[642,'#8e24aa','#69f0ae',30],[676,'#ffca28','#e53935',24]].map(([x,c,rb,s])=>
   `<g class="tap gift" style="transform-box:fill-box;transform-origin:50% 100%"><rect x="${x}" y="${G+6-s}" width="${s}" height="${s}" rx="3" fill="${c}"/><rect x="${x+s/2-3}" y="${G+6-s}" width="6" height="${s}" fill="${rb}"/><rect x="${x}" y="${G+6-s*.6}" width="${s}" height="5" fill="${rb}"/></g>`).join('');
 // renas
 $('deer').innerHTML=[112,150].map(x=>`<g transform="translate(${x},14)"><ellipse cx="0" cy="10" rx="16" ry="8" fill="#8d6e63"/><circle cx="16" cy="0" r="6" fill="#8d6e63"/><circle cx="21" cy="0" r="2.5" fill="#e53935"/>
   <path d="M14 -5 l-4 -10 M14 -5 l4 -10 M10 -12 l-5 -2 M18 -12 l5 -2" stroke="#5d4037" stroke-width="2"/><path d="M-10 16 l-4 10 M8 16 l4 10" stroke="#6d4c41" stroke-width="3"/></g>`).join('');
 
+// no celular (tela em pé) enquadra só o miolo da vila, pra caber tudo na largura
+const scene=$('scene'),portrait=matchMedia('(max-aspect-ratio: 1/1)');
+const frame=()=>{scene.setAttribute('viewBox',portrait.matches?'270 0 660 520':'0 0 1200 520');
+  $('hint').textContent=portrait.matches?'Psiu: toca na árvore, nas casas e no céu ✨':'A vila é interativa: clique na árvore, nas casas, no boneco de neve e no céu ✨'};
+frame();portrait.addEventListener('change',frame);
+
 /* ---------- efeitos: neve, fogos, brilhos ---------- */
 const hero=$('hero'),fx=$('fx'),cx=fx.getContext('2d');
-let W=0,H=0,dpr=1,flakes=[],parts=[];
+let W=0,H=0,dpr=1,flakes=[],parts=[],heroVis=true,fxRun=false;
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;fx.width=W*dpr;fx.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   flakes=Array.from({length:Math.min(140,Math.round(W/7))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1,d:Math.random()*6}))};
-const ro=new ResizeObserver(size);ro.observe(hero);
-const COLS=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff80ab','#ffffff','#b388ff'];
+new ResizeObserver(size).observe(hero);
 const burst=(x,y,n=60,big=true)=>{
   const c=COLS[Math.floor(Math.random()*COLS.length)];
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(big?2:1)+Math.random()*(big?4:2.5);
@@ -343,6 +437,7 @@ const burst=(x,y,n=60,big=true)=>{
 };
 const rocket=(x)=>{parts.push({x,y:H,vx:(Math.random()-.5)*1.5,vy:-(8+Math.random()*3),life:1,c:'#fff',r:2.5,rocket:true,ty:H*(.15+Math.random()*.25)})};
 const loop=()=>{
+  if(!heroVis){fxRun=false;return} // vila fora da tela: pausa a neve e poupa bateria
   cx.clearRect(0,0,W,H);
   cx.fillStyle='rgba(255,255,255,.9)';
   for(const f of flakes){cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();if(!reduce){f.y+=f.s;f.d+=.012;f.x+=Math.sin(f.d)*.5;if(f.y>H){f.y=-6;f.x=Math.random()*W}}}
@@ -353,16 +448,16 @@ const loop=()=>{
     cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();cx.globalAlpha=1}
   requestAnimationFrame(loop);
 };
-loop();
-if(newYear&&!reduce){setInterval(()=>{if(document.visibilityState==='visible'&&parts.length<400)rocket(W*(.15+Math.random()*.7))},2200)}
+const startFx=()=>{if(!fxRun){fxRun=true;requestAnimationFrame(loop)}};
+new IntersectionObserver(([e])=>{heroVis=e.isIntersecting;if(heroVis)startFx()}).observe(hero);
+startFx();
+if(newYear&&!reduce){setInterval(()=>{if(heroVis&&document.visibilityState==='visible'&&parts.length<400)rocket(W*(.15+Math.random()*.7))},2200)}
 
 const say=(txt,ev)=>{const r=hero.getBoundingClientRect(),b=document.createElement('div');b.className='bubble';b.textContent=txt;
   b.style.left=(ev.clientX-r.left)+'px';b.style.top=(ev.clientY-r.top-10)+'px';hero.appendChild(b);setTimeout(()=>b.remove(),1500)};
 const local=ev=>{const r=hero.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top]};
 let taps=0;
 const seen=()=>{if(++taps===3)$('hint').style.opacity=0};
-$('hint').style.transition='opacity .6s';
-if(innerWidth<600)$('hint').textContent='Toque na árvore, nas janelas e no céu';
 
 hero.addEventListener('click',ev=>{
   const t=ev.target;
@@ -370,29 +465,73 @@ hero.addEventListener('click',ev=>{
   const [x,y]=local(ev);
   if(t.closest('#tree')){$('tree').classList.toggle('lit');burst(x,y,40,false);if($('tree').classList.contains('lit')){say('Ilumina!',ev);jingle()}seen();return}
   if(t.classList.contains('win')){t.classList.toggle('on');beep(880,.08);seen();return}
+  const house=t.closest('.house');
+  if(house){const ws=[...house.querySelectorAll('.win')],on=!ws.every(w=>w.classList.contains('on'));
+    ws.forEach((w,i)=>setTimeout(()=>{w.classList.toggle('on',on);beep(on?700+i*60:500-i*30,.06)},i*90));seen();return}
   if(t.closest('#snowman')){const s=$('snowman');s.classList.remove('wobble');void s.getBBox();s.classList.add('wobble');say('Brrr!',ev);beep(220,.2,'square',.04);seen();return}
   if(t.closest('.gift')){const g=t.closest('.gift');g.classList.remove('hop');void g.getBBox();g.classList.add('hop');burst(x,y,50,false);beep(990,.1);seen();return}
   if(t.closest('#sleigh')){say('Ho ho ho!',ev);for(let i=0;i<3;i++)setTimeout(()=>burst(x+(Math.random()-.5)*60,y,30,false),i*150);beep(196,.3,'sine',.08);seen();return}
   burst(x,y,newYear?90:60,true);seen();
 });
 
+/* ---------- rolagem: barra de progresso, parallax da vila e envelope ---------- */
+const topEl=$('top'),bar=$('bar'),envWrap=$('recado'),env=$('env'),flap=$('envFlap'),seal=$('envSeal'),card=$('envCard'),kick=$('envKick'),eh=$('envHint');
+const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))), ease=t=>1-Math.pow(1-t,3);
+let sparked=false,ticking=false;
+const onScroll=()=>{
+  ticking=false;
+  const y=scrollY,hh=hero.offsetHeight,max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  bar.style.clipPath=`inset(0 ${(100-Math.min(100,y/max*100)).toFixed(2)}% 0 0)`;
+  if(!reduce&&y<hh){topEl.style.transform=`translateY(${(y*.4).toFixed(1)}px)`;topEl.style.opacity=Math.max(0,1-y/(hh*.55)).toFixed(3);scene.style.transform=`translateY(${(y*.12).toFixed(1)}px)`}
+  const r=envWrap.getBoundingClientRect(),p=reduce?1:cl(-r.top,0,r.height-innerHeight);
+  const inP=ease(cl(p,0,.15)),sealP=cl(p,.12,.28),flapP=ease(cl(p,.2,.45)),lift=ease(cl(p,.45,.8));
+  env.style.transform=`translateY(${(lift*24).toFixed(2)}%) scale(${(.86+.14*inP).toFixed(3)}) rotate(${((1-inP)*-5).toFixed(2)}deg)`;
+  seal.style.transform=`translate(-50%,-50%) scale(${(1+sealP*.6).toFixed(3)})`;seal.style.opacity=(1-sealP).toFixed(3);
+  flap.style.transform=`rotateX(${(flapP*180).toFixed(1)}deg)`;flap.classList.toggle('open',flapP>.5);
+  card.style.transform=`translateY(${(-lift*70).toFixed(2)}%)`;
+  kick.style.opacity=(1-flapP).toFixed(3);kick.style.transform=`translateY(${(-flapP*24).toFixed(1)}px)`;
+  eh.style.opacity=cl(p,.8,.92).toFixed(3);eh.style.transform=`translateY(${(lift*env.offsetHeight*.24).toFixed(1)}px)`;
+  if(lift>.97&&!sparked){sparked=true;confetti(env,50,-10,22);beep(1047,.15);setTimeout(()=>beep(1319,.2),110)}
+  if(p<.3)sparked=false;
+};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);onScroll();
+
+// rolagem guiada até a carta (devagar, pra dar tempo de ver o envelope abrindo)
+let glideRaf=0;
+const glide=el=>{
+  const y0=scrollY,y1=el.getBoundingClientRect().top+scrollY-24;
+  if(reduce){scrollTo({top:y1,behavior:'instant'});return}
+  const dur=Math.min(4800,Math.max(900,Math.abs(y1-y0)*1.6)),t0=performance.now(),evs=['wheel','touchstart','keydown','pointerdown'];
+  const stop=()=>{cancelAnimationFrame(glideRaf);evs.forEach(e=>removeEventListener(e,stop))};
+  stop();setTimeout(()=>evs.forEach(e=>addEventListener(e,stop,{passive:true})),50);
+  const f=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo({top:y0+(y1-y0)*e,behavior:'instant'});if(k<1)glideRaf=requestAnimationFrame(f);else stop()};
+  glideRaf=requestAnimationFrame(f)};
+$('cue').addEventListener('click',()=>glide($('carta')));
+env.addEventListener('click',()=>glide($('carta')));
+
+/* ---------- aparecer conforme rola ---------- */
+const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(k++*.12)+'s';e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('[data-reveal]').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+const gameSec=$('jogo');
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){gameSec.classList.add('seen');o.disconnect()}},{threshold:.2}).observe(gameSec);
+
 /* ---------- desejos ---------- */
 const wishes=['Muita saúde e paz em 2027','Que 2027 seja leve e cheio de conquistas','Férias bem descansadas e muitas risadas','Que todos os seus planos saiam do papel','Café quente, dias tranquilos e gente boa por perto','Um ano de boas notícias, uma atrás da outra','Que a alegria do Natal dure o ano inteiro','Muitas viagens, abraços e encontros','Que 2027 te surpreenda (só com coisa boa)','Coragem pros sonhos grandes e paciência pros dias difíceis','Muito amor, saúde e sossego','Que cada segunda-feira de 2027 seja mais leve'];
 let last=-1;
-$('box').addEventListener('click',ev=>{
+$('box').addEventListener('click',()=>{
   const b=$('box');let i;do{i=Math.floor(Math.random()*wishes.length)}while(i===last);last=i;
-  b.classList.remove('open');void b.offsetWidth;b.classList.add('open');
+  b.classList.remove('open');void b.offsetWidth;b.classList.add('open');confetti(b,50,40);
   const w=$('wish');w.style.opacity=0;setTimeout(()=>{w.textContent=wishes[i];w.style.transition='opacity .4s';w.style.opacity=1},250);
   beep(784,.12);setTimeout(()=>beep(1047,.2),120);
 });
 
-/* ---------- jogo: Pega-Presente ---------- */
+/* ---------- jogo: Pega-Presente (sem placar, só diversão) ---------- */
+const DUR=30;
 const board=$('board'),gc=$('gc'),g=gc.getContext('2d');
-let BW=0,BH=0,gd=1,running=false,score=0,timeLeft=40,items=[],sack={x:0,w:90},spawnT=0,lastT=0,keys={},shake=0,pops=[];
-let best=0;try{best=+localStorage.getItem('pegaPresenteBest')||0}catch(e){}
-const showBest=()=>{$('best').textContent=best?`Seu recorde: ${best} pontos`:''};showBest();
+let BW=0,BH=0,gd=1,running=false,counting=false,score=0,timeLeft=DUR,items=[],sack={x:0,w:90},spawnT=0,lastT=0,keys={},shake=0,pops=[];
 const gsize=()=>{gd=Math.min(2,devicePixelRatio||1);BW=board.clientWidth;BH=board.clientHeight;gc.width=BW*gd;gc.height=BH*gd;g.setTransform(gd,0,0,gd,0,0);sack.w=Math.max(70,BW*.2);if(!sack.x)sack.x=BW/2;if(!running)drawGame()};
-const gro=new ResizeObserver(gsize);gro.observe(board);
+new ResizeObserver(gsize).observe(board);
 const stars=Array.from({length:40},()=>({x:Math.random(),y:Math.random()*.7,r:Math.random()*1.5+.4}));
 
 const drawBg=()=>{
@@ -414,7 +553,7 @@ const drawSack=()=>{const w=sack.w,h=w*.72,x=sack.x,y=BH-h*.55-8;
   g.fillStyle='#fff';g.beginPath();g.ellipse(0,-h*.25,w*.46,h*.13,0,0,7);g.fill();
   g.fillStyle='#b71c1c';g.beginPath();g.ellipse(0,-h*.25,w*.38,h*.07,0,0,7);g.fill();
   g.fillStyle='#ffca28';g.fillRect(-w*.07,h*.05,w*.14,h*.14);
-  g.restore();return y-h*.25};
+  g.restore()};
 const drawGame=()=>{
   g.save();if(shake>0){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake)}
   drawBg();
@@ -425,44 +564,53 @@ const drawGame=()=>{
   g.restore();
 };
 const GIFTC=[['#e53935','#ffca28'],['#43a047','#fff'],['#1e88e5','#ffca28'],['#8e24aa','#69f0ae'],['#ff7043','#fff']];
-const spawn=()=>{const r=Math.random(),elapsed=40-timeLeft;const s=Math.max(30,BW*.085);
-  const k=r<.12?'star':r<.12+Math.min(.32,.14+elapsed*.006)?'coal':'gift';const c=GIFTC[Math.floor(Math.random()*GIFTC.length)];
-  items.push({k,x:s/2+Math.random()*(BW-s),y:-s,s,vy:(BH/(3.6-Math.min(1.8,elapsed*.045)))*(k==='star'?1.25:1)*(.85+Math.random()*.3),rot:Math.random()*6,vr:(Math.random()-.5)*3,c:c[0],rb:c[1]})};
+const spawn=()=>{const r=Math.random(),el=DUR-timeLeft;const s=Math.max(30,BW*.085);
+  const k=r<.12?'star':r<.12+Math.min(.28,.12+el*.006)?'coal':'gift';const c=GIFTC[Math.floor(Math.random()*GIFTC.length)];
+  items.push({k,x:s/2+Math.random()*(BW-s),y:-s,s,vy:(BH/(3.6-Math.min(1.5,el*.05)))*(k==='star'?1.25:1)*(.85+Math.random()*.3),rot:Math.random()*6,vr:(Math.random()-.5)*3,c:c[0],rb:c[1]})};
+const hud=()=>{$('score').textContent='🎁 '+score;$('time').textContent='⏱ '+Math.max(0,Math.ceil(timeLeft))+'s'};
 const step=t=>{
   if(!running)return;
   const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;
   timeLeft-=dt;spawnT-=dt;
   if(keys.ArrowLeft)sack.x-=BW*1.3*dt;if(keys.ArrowRight)sack.x+=BW*1.3*dt;
   sack.x=Math.max(sack.w/2,Math.min(BW-sack.w/2,sack.x));
-  if(spawnT<=0){spawn();spawnT=Math.max(.32,.85-(40-timeLeft)*.014)}
+  if(spawnT<=0){spawn();spawnT=Math.max(.34,.85-(DUR-timeLeft)*.016)}
   const mouthY=BH-sack.w*.72*.8-8;
   for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.vy*dt;it.rot+=it.vr*dt;
     if(it.y>mouthY-it.s*.3&&it.y<mouthY+it.s*.6&&Math.abs(it.x-sack.x)<sack.w*.48){
-      const v=it.k==='gift'?1:it.k==='star'?3:-2;score=Math.max(0,score+v);
-      pops.push({t:(v>0?'+':'')+v,x:it.x,y:mouthY-10,l:1,c:v>0?'#ffeb3b':'#ff8a80'});
-      if(v<0){shake=12;beep(140,.25,'sawtooth',.05);if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}}else beep(it.k==='star'?1175:880,.1);
+      const v=it.k==='gift'?1:it.k==='star'?3:-1;score=Math.max(0,score+v);
+      pops.push({t:v>0?'+'+v:'eca!',x:it.x,y:mouthY-10,l:1,c:v>0?'#ffeb3b':'#ff8a80'});
+      if(v<0){shake=10;beep(140,.25,'sawtooth',.05);if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}else beep(it.k==='star'?1175:880,.1);
       items.splice(i,1);continue}
     if(it.y>BH+it.s)items.splice(i,1)}
   for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.y-=40*dt;p.l-=1.4*dt;if(p.l<=0)pops.splice(i,1)}
   shake=Math.max(0,shake-40*dt);
-  $('score').textContent=score+(score===1?' ponto':' pontos');$('time').textContent=Math.max(0,Math.ceil(timeLeft))+'s';
-  drawGame();
+  hud();drawGame();
   if(timeLeft<=0)return end();
   requestAnimationFrame(step);
 };
-const start=()=>{score=0;timeLeft=40;items=[];pops=[];spawnT=0;running=true;$('over').hidden=true;lastT=performance.now();beep(659,.1);requestAnimationFrame(step)};
-const end=()=>{running=false;const nb=score>best;if(nb){best=score;try{localStorage.setItem('pegaPresenteBest',best)}catch(e){}}
-  $('ovT').textContent=nb&&score>0?'Novo recorde!':'Fim de jogo!';
-  $('ovP').textContent=`Você pegou ${score} ${score===1?'ponto':'pontos'}. ${score>=40?'Papai Noel tá orgulhoso!':score>=20?'Mandou muito bem!':'Dá pra pegar mais, tenta de novo!'}`;
-  $('start').textContent='Jogar de novo';$('over').hidden=false;showBest();if(nb&&score>0)jingle()};
-$('start').addEventListener('click',start);
-const moveTo=ev=>{const r=board.getBoundingClientRect();sack.x=ev.clientX-r.left;if(!running)drawGame()};
+const start=()=>{score=0;timeLeft=DUR;items=[];pops=[];spawnT=.3;running=true;hud();lastT=performance.now();requestAnimationFrame(step)};
+const THANKS=['O Papai Noel agradece! 🎅','As renas ficaram impressionadas.','Você foi contratado(a) como ajudante do Papai Noel!','Os duendes mandaram um abraço.'];
+const end=()=>{running=false;
+  $('ovT').textContent='Fim!';
+  $('ovP').textContent=`Você salvou ${score} ${score===1?'presente':'presentes'}. ${THANKS[Math.floor(Math.random()*THANKS.length)]}`;
+  $('start').textContent='Jogar de novo';$('over').hidden=false;if(score>0)jingle()};
+// 3, 2, 1 antes de começar (e centraliza o tabuleiro na tela)
+const countdown=()=>{
+  if(running||counting)return;counting=true;$('over').hidden=true;
+  const r=board.getBoundingClientRect();
+  if(r.top<0||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-Math.max(8,(innerHeight-r.height)/2),behavior:reduce?'instant':'smooth'});
+  items=[];pops=[];timeLeft=DUR;score=0;hud();drawGame();
+  const go=$('go');go.hidden=false;let n=3;
+  const show=()=>{go.textContent=n>0?n:'Vai!';go.classList.remove('pop');void go.offsetWidth;go.classList.add('pop');beep(n>0?523:784,.12);
+    if(n-->0)setTimeout(show,650);else setTimeout(()=>{go.hidden=true;counting=false;start()},450)};
+  show()};
+$('start').addEventListener('click',countdown);
+const moveTo=ev=>{const r=board.getBoundingClientRect();sack.x=Math.max(sack.w/2,Math.min(BW-sack.w/2,ev.clientX-r.left));if(!running)drawGame()};
 board.addEventListener('pointermove',moveTo);
 board.addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))return;moveTo(ev)});
 addEventListener('keydown',e=>{if(running&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){keys[e.key]=true;e.preventDefault()}});
 addEventListener('keyup',e=>{keys[e.key]=false});
-
-$('playTop').addEventListener('click',()=>{$('jogo').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>{if(!running)start()},reduce?50:700)});
 }
 </script>
 </body>
